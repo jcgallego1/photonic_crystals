@@ -24,11 +24,15 @@ solo contiene el texto, las figuras ya generadas y los scripts que las producen.
 ## Compilar (WSL)
 
 ```bash
-# Una sola vez: crear el entorno LaTeX (no requiere sudo)
-/opt/miniforge3/bin/mamba env create -p ~/envs/photonic-latex -f environment-latex.yml
+# Una sola vez: instalar Tectonic (no requiere sudo). Opción A, binario oficial en ~/.local/bin:
+mkdir -p ~/.local/bin && cd ~/.local/bin && curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh && cd -
+# Opción B, con conda/mamba:
+mamba env create -p ~/envs/photonic-latex -f environment-latex.yml
 
 make               # compila main.pdf con las figuras versionadas
 make figuras pdf   # antes regenera las figuras desde el repo de simulaciones
+make comprimido    # además genera main_comprimido.pdf, más liviano (requiere ghostscript)
+make comprimido CALIDAD=screen   # más pequeño, imágenes a 72 dpi (ebook=150, printer=300)
 make comprimir     # empaqueta el PDF y las fuentes en informe.tar.gz
 make clean         # borra logs y el paquete
 ```
