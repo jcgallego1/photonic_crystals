@@ -16,7 +16,9 @@ solo contiene el texto, las figuras ya generadas y los scripts que las producen.
 - `scripts/generar_figuras.py`: figuras de bandas, márgenes, geometría y benchmark.
 - `scripts/plot_fig_s1.py`: réplica de la Fig. S1 (bandas, reflectancia de Meep y
   superposición).
+- `Makefile`: compila, regenera figuras y empaqueta el informe.
 - `build.sh`: compila con Tectonic y escribe `main.pdf`.
+- `main.pdf`: el informe compilado.
 - `environment-latex.yml`: entorno conda con Tectonic.
 
 ## Compilar (WSL)
@@ -25,9 +27,14 @@ solo contiene el texto, las figuras ya generadas y los scripts que las producen.
 # Una sola vez: crear el entorno LaTeX (no requiere sudo)
 /opt/miniforge3/bin/mamba env create -p ~/envs/photonic-latex -f environment-latex.yml
 
-bash build.sh              # usa las figuras versionadas
-bash build.sh --figuras    # antes regenera las figuras desde el repo de simulaciones
+make               # compila main.pdf con las figuras versionadas
+make figuras pdf   # antes regenera las figuras desde el repo de simulaciones
+make comprimir     # empaqueta el PDF y las fuentes en informe.tar.gz
+make clean         # borra logs y el paquete
 ```
+
+`bash build.sh [--figuras]` sigue funcionando igual. `main.pdf` está versionado: después de
+recompilar, hay que hacer commit del PDF nuevo.
 
 La primera compilación descarga los paquetes LaTeX que Tectonic necesita, así que requiere
 conexión a internet.
