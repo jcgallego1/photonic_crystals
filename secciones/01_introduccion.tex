@@ -1,0 +1,42 @@
+\section{Introducción}
+
+Un polarizador convencional separa estados de polarización, pero responde casi igual para
+cualquier dirección de incidencia. Yang \textit{et al.}~\cite{yang2026} demostraron un
+elemento dieléctrico compacto que combina selectividad en polarización y en ángulo. Se trata
+de un cristal fotónico 3D truncado, formado por prismas de sección triangular grabados en
+capas alternas de nitruro rico y pobre en silicio sobre una red cúbica. Su funcionamiento no
+depende de una resonancia, sino de una \emph{brecha de simetría}. En el plano de alta
+simetría de la zona de Brillouin existe un intervalo de frecuencias en el que el cristal solo
+tiene modos de una paridad respecto de un plano espejo. La polarización que corresponde a la
+paridad ausente no puede acoplarse al cristal y se refleja. Cuando la dirección de incidencia
+se aparta del plano de simetría, esta restricción desaparece. Otros trabajos han estudiado
+la respuesta polarizada de cristales 3D, como la transmisión anisótropa de ópalos que depende
+de la dirección~\cite{baryshev2006}. También se han analizado el uso de polarizadores
+cruzados tras una lámina fotónica~\cite{luder2020} y el color estructural sensible a la
+polarización en rejillas 3D~\cite{ibarra2025}. Ninguno compara secciones de prismas
+manteniendo un espejo fijo.
+
+Este proyecto retoma esa arquitectura y la usa para responder la siguiente pregunta:
+\begin{quote}
+\itshape En un cristal fotónico 3D de prismas en capas, ¿cómo afecta la forma de la sección
+transversal de los prismas, manteniendo el espejo \My\ y una dirección de incidencia fija, a
+la estructura de bandas clasificada por paridad y, en último término, a la respuesta de
+reflexión y transmisión para distintas polarizaciones?
+\end{quote}
+
+La forma de la sección es la variable geométrica. Se mantienen fijos la red, los materiales,
+el apilamiento y el área de la sección, y todas las variantes conservan \My, de modo que el
+efecto de la forma no se confunda con una ruptura de simetría. Este informe cubre la parte
+del proyecto que puede resolverse con el cristal periódico ideal: la teoría de los modos de
+Bloch y su clasificación por simetría, el cálculo de bandas con MPB~\cite{johnson2001}, la
+búsqueda de brechas de simetría y la optimización numérica que hace viable un muestreo denso
+del espacio recíproco. Además, se replica con Meep la reflectancia resuelta en ángulo de una
+pila de cinco periodos (Fig.~S1 del artículo) para comprobar que las brechas calculadas se
+traducen en reflexión selectiva en polarización. El estudio de muestras finitas de las
+variantes, el analizador y el color quedan para fases posteriores.
+
+El informe se organiza así. La sección~\ref{sec:teoria} desarrolla la teoría. La
+sección~\ref{sec:metodo} describe las geometrías, los modelos de material y el método
+numérico. La sección~\ref{sec:resultados} presenta los resultados de bandas y de reflexión, la
+sección~\ref{sec:optimizacion} la optimización del cálculo y la
+sección~\ref{sec:conclusiones} las conclusiones y los pasos siguientes.

@@ -1,0 +1,94 @@
+% Informe: brechas de simetría en cristales fotónicos 3D de prismas en capas (MPB)
+% Compilar desde esta carpeta:  bash build.sh   (Tectonic, ver README.md)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{fontspec}  % Latin Modern (OpenType) by default under XeTeX
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}, group-separator={\,}, group-minimum-digits=4}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{figuras/}}
+\newcommand{\fac}{\ensuremath{fa/c}}
+\newcommand{\My}{\ensuremath{M_y}}
+\newcommand{\Mz}{\ensuremath{M_z}}
+
+\title{Brechas de simetría en cristales fotónicos 3D de prismas en capas:\\
+teoría, cálculo de bandas con MPB y optimización del muestreo en $\mathbf{k}$}
+\author{Proyecto de Electrodinámica II}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se estudia una arquitectura de cristal fotónico tridimensional formada por prismas
+apilados en capas de dos dieléctricos, inspirada en el reflector selectivo en polarización
+y ángulo de Yang \textit{et al.}~\cite{yang2026}. La variable geométrica es la forma de la
+sección transversal del prisma (triángulo G0, trapecio G1 y elipse G2), con igual área y
+conservando siempre el plano espejo \My. A partir de las ecuaciones de Maxwell se formula
+el problema de autovalores de los modos de Bloch, se clasifica su paridad respecto de \My\
+en el plano invariante $k_y=0$ y se define la brecha de simetría como el intervalo en que
+solo sobrevive una paridad. Las bandas se calculan con MPB proyectando sobre $k_z$ a lo
+largo de $\Gamma$--$X$. Con los materiales provisionales del proyecto (TiO$_2$/SiO$_2$) no
+aparece ninguna brecha en el plano muestreado. El caso ideal de la Fig.~1b de Yang
+($n=3.5/1.5$) sí presenta una brecha de los modos con $E_y$ par en
+\num{0.6761}--\num{0.6877}~\fac\ para G0. Con esos mismos parámetros, las variantes G1 y G2
+abren brechas entre 7 y 10 veces más estrechas, confirmadas a \SI{96}{px/a}. La reflectancia
+de una pila de cinco periodos calculada con Meep reproduce la Fig.~S1 del artículo. Donde el
+sector acoplado no tiene modos, la reflectancia media es de \num{0.83}--\num{0.87}, frente a
+unos \num{0.55} fuera de esas regiones. Por último, se implementó un muestreo paralelo en
+$\mathbf{k}$ que aprovecha la simetría de inversión temporal y el espejo \Mz. Reproduce los
+resultados previos con diferencias $\lesssim\num{1e-5}$~\fac\ y reduce el tiempo de cálculo
+de una proyección densa de unas 13~h a unos 10~min.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\input{secciones/01_introduccion}
+\input{secciones/02_teoria}
+\input{secciones/03_metodo}
+\input{secciones/04_resultados}
+\input{secciones/05_optimizacion}
+\input{secciones/06_conclusiones}
+
+\begin{thebibliography}{9}
+\bibitem{yang2026}
+H.~Yang, K.~Y.~Lee, S.~Park, J.~Noh, K.~Musick, J.~Yu, T.~Santiago-Cruz, C.~F.~Doiron y A.~Cerjan,
+\textit{Polarization-dependent angularly selective dielectric reflector},
+Nat.\ Commun.\ (2026). \href{https://doi.org/10.1038/s41467-026-77529-6}{doi:10.1038/s41467-026-77529-6}.
+
+\bibitem{joannopoulos2008}
+J.~D.~Joannopoulos, S.~G.~Johnson, J.~N.~Winn y R.~D.~Meade,
+\textit{Photonic Crystals: Molding the Flow of Light}, 2.ª ed.\ (Princeton University Press, 2008).
+
+\bibitem{johnson2001}
+S.~G.~Johnson y J.~D.~Joannopoulos,
+\textit{Block-iterative frequency-domain methods for Maxwell's equations in a planewave basis},
+Opt.\ Express \textbf{8}, 173--190 (2001).
+
+\bibitem{baryshev2006}
+A.~V.~Baryshev, A.~B.~Khanikaev, H.~Uchida y M.~Inoue,
+\textit{Interaction of polarized light with three-dimensional opal-based photonic crystals},
+Phys.\ Rev.\ B \textbf{73}, 033103 (2006).
+
+\bibitem{luder2020}
+H.~Lüder \textit{et al.}, \textit{Photonic crystal slab between orthogonal polarizers},
+Opt.\ Quantum Electron.\ (2020). \href{https://doi.org/10.1007/s11082-020-02296-7}{doi:10.1007/s11082-020-02296-7}.
+
+\bibitem{ibarra2025}
+Ibarra Miranda \textit{et al.}, \textit{3D-architected gratings for polarization-sensitive,
+nature-inspired structural color}, Nanophotonics \textbf{14} (2025).
+\href{https://doi.org/10.1515/nanoph-2024-0657}{doi:10.1515/nanoph-2024-0657}.
+\end{thebibliography}
+
+\end{document}

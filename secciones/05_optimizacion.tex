@@ -1,0 +1,92 @@
+\section{Optimización del muestreo en \texorpdfstring{$\mathbf k$}{k}}\label{sec:optimizacion}
+
+\subsection{Motivación}
+
+Una proyección densa ($101\times33=3333$ puntos por sector, 12 bandas, dos sectores) tardó
+unas \SI{13.2}{h} por geometría con el código original, ejecutando las tres geometrías a la
+vez. MPB no puede aprovechar una GPU, porque su solucionador está escrito para CPU. Sí es
+posible, en cambio, reducir y repartir el trabajo entre los núcleos del procesador. Se
+escribió un programa nuevo e independiente (\texttt{scripts/kparallel/}) que reutiliza las
+funciones de geometría y de análisis del código original sin modificarlo. Combina tres
+mejoras:
+\begin{enumerate}
+  \item \textbf{Un hilo por proceso.} Con la configuración por defecto, MPB lanza tantos
+        hilos como procesadores lógicos (32 en la máquina usada, un Intel i9-14900). Esos
+        hilos compiten entre sí y el cálculo resulta \emph{más lento} que con un solo hilo.
+  \item \textbf{Reducción por simetría.} Por la ecuación~\eqref{eq:reduccion}, solo se
+        resuelve el cuadrante $k_x,k_z\ge0$: 867 de los 3333 puntos. El resto se reconstruye
+        por reflexión.
+  \item \textbf{Paralelismo en $\mathbf k$.} Los puntos se recorren en serpentina, para que
+        cada punto siga arrancando desde el anterior, y se reparten en bloques contiguos
+        entre procesos independientes, cada uno con su propio solucionador.
+\end{enumerate}
+
+\subsection{Velocidad}
+
+Se comparó cada variante con el código original sobre el mismo problema (G0, parámetros de
+la Fig.~1b, $17\times17$ puntos, 8 bandas). Después se midió cómo escala el número de
+procesos en el caso denso (figura~\ref{fig:benchmark} y tabla~\ref{tab:benchmark}). Las
+tres mejoras se multiplican: el código final es 12 veces más rápido en el caso pequeño. En
+el caso denso, 8 procesos tardan \SI{615}{s}, frente a unos \SI{47500}{s} de la corrida
+original. La comparación favorece al código nuevo porque la corrida original compartía la
+máquina con otras dos geometrías, pero la ganancia sigue siendo de dos órdenes de magnitud.
+
+Aumentar el número de procesos por encima de 8 empeora el tiempo total. El tiempo de CPU
+acumulado para el mismo trabajo pasa de \SI{4.6e3}{s} con 8 procesos a \SI{2.4e4}{s} con 32.
+Las transformadas de Fourier quedan limitadas por el ancho de banda de memoria, y los
+núcleos de eficiencia y los hilos lógicos adicionales aportan poco. Por eso el programa usa
+8 procesos por defecto en esta máquina.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_benchmark.pdf}
+  \caption{(a) Tiempo de pared de cada variante frente al código original con hilos por
+  defecto, y aceleración entre paréntesis. (b) Escalado con el número de procesos en la
+  proyección densa de G0 con simetría.}
+  \label{fig:benchmark}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Tiempos medidos el 5 de diciembre de 2026. La referencia del caso denso suma los
+  tiempos que registra MPB en la corrida original del 29 de noviembre de 2026.}
+  \label{tab:benchmark}
+  \small
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Caso & Configuración & Tiempo (s) & Aceleración \\
+    \midrule
+    \multirow{5}{*}{$17\times17$, 8 bandas}
+      & Original, hilos por defecto        & 727.8 & 1.0 \\
+      & Original, 1 hilo                   & 382.7 & 1.9 \\
+      & Paralelo, 24 procesos, sin simetría & 197.1 & 3.7 \\
+      & Simetría, 1 proceso                & 107.7 & 6.8 \\
+      & Simetría, 24 procesos              &  58.5 & 12.4 \\
+    \midrule
+    \multirow{4}{*}{$101\times33$, 12 bandas (G0)}
+      & Original (corrida nocturna)        & \num{47512} & 1 \\
+      & Simetría, 8 procesos               & 615.3 & 77 \\
+      & Simetría, 16 procesos              & 742.1 & 64 \\
+      & Simetría, 32 procesos              & 809.5 & 59 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Exactitud}
+
+Antes de comparar se ordenaron las frecuencias de cada punto $\mathbf k$. El código original
+guarda a veces las bandas de un punto desordenadas (48 puntos del sector par en la corrida
+densa de G0), y sin ordenar aparecían diferencias falsas de hasta \num{6e-2}~\fac. Con las
+frecuencias ordenadas:
+\begin{itemize}
+  \item En todas las bandas salvo la más alta calculada, la diferencia máxima es de
+        \num{1e-5}~\fac, con un percentil 99 de \num{7e-6}~\fac. La única excepción son 22
+        puntos de G2 cercanos a un cruce de las bandas 6 y 7, con diferencias de hasta
+        \num{1.6e-4}~\fac. En ellos, el resultado original no coincide con su propio valor en
+        $-\mathbf k$, mientras que el nuevo sí cumple la simetría.
+  \item La banda más alta calculada difiere hasta \num{3.7e-2}~\fac\ en ambos códigos,
+        porque el solucionador a veces converge a un modo superior y se salta uno. Conviene
+        calcular siempre una o dos bandas más de las que se analizan.
+  \item El conjunto de brechas detectadas es idéntico en todos los casos, y sus bordes cambian
+        menos de \num{2.5e-5}~\fac.
+\end{itemize}

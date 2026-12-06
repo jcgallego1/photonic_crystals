@@ -1,0 +1,90 @@
+\section{Modelo y método numérico}\label{sec:metodo}
+
+\subsection{Celda unitaria y familia de geometrías}
+
+La celda es cúbica, de lado $a$. En su centro hay una columna de prismas con la sección
+transversal del motivo, rodeada de un fondo con $n=1$. La columna tiene dos capas: la
+inferior, de índice bajo, con espesor $(1-h)a$, y la superior, de índice alto, con espesor
+$ha$. La misma sección se repite en ambas capas con la misma orientación, y el apilamiento
+es periódico en $z$. Las tres secciones comparadas tienen la misma área y son simétricas
+respecto de $y=0$ (figura~\ref{fig:geometria}):
+\begin{itemize}
+  \item \textbf{G0} es el triángulo de Yang \textit{et al.}, con base y altura $fa$.
+  \item \textbf{G1} es un trapecio con bases paralelas a $y$ en razón $2{:}1$ y separación
+        $fa$.
+  \item \textbf{G2} es una elipse con eje mayor en $x$ y razón de ejes $1.5$. Además de \My,
+        tiene simetría respecto de $x=0$.
+\end{itemize}
+G1 y G2 son variantes propuestas en este proyecto, no motivos del artículo. Se usaron dos
+juegos de parámetros (tabla~\ref{tab:parametros}): el del proyecto, tomado de la Fig.~2 de
+Yang ($f=0.415$, $h=0.7$), y el del caso ideal de su Fig.~1b ($f=0.75$, $h=0.25$), que sirve
+como control positivo.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_geometria.pdf}
+  \caption{Secciones transversales de G0, G1 y G2 con los parámetros de la Fig.~1b
+  ($f=0.75$, igual área $0.28125\,a^2$) y corte $y=0$ de la celda de G0. La línea
+  discontinua marca el plano espejo \My.}
+  \label{fig:geometria}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Modelos de material y geometría. Todos los medios son reales, isótropos, sin
+  pérdidas y no dispersivos ($\varepsilon=n^2$), y el fondo $n=1$ es un supuesto del modelo.}
+  \label{tab:parametros}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lccccX@{}}
+    \toprule
+    Modelo & $f$ & $h$ & $n_\text{alto}$ & $n_\text{bajo}$ & Uso \\
+    \midrule
+    Proyecto (provisional) & 0.415 & 0.7 & 2.30 (TiO$_2$) & 1.46 (SiO$_2$) & Materiales del proyecto, cerca de \SI{550}{nm}. \\
+    Yang Fig.~2 & 0.415 & 0.7 & 2.9 (SRN) & 1.8 (SPN) & Referencia con $a=\SI{850}{nm}$ y valores nominales del pie de figura. \\
+    Yang Fig.~1b (ideal) & 0.75 & 0.25 & 3.5 & 1.5 & Control positivo y comparación de G0, G1 y G2. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Solución con MPB}
+
+MPB~\cite{johnson2001} resuelve la ecuación~\eqref{eq:maestra} para cada $\mathbf k$:
+\begin{itemize}
+  \item Desarrolla $\mathbf u_{n\mathbf k}$ en ondas planas con dos componentes transversales
+        por vector recíproco, de modo que $\nabla\cdot\mathbf H=0$ se cumple por construcción.
+  \item Minimiza el cociente de Rayleigh~\eqref{eq:rayleigh} para un bloque de bandas con un
+        gradiente conjugado precondicionado.
+  \item Aplica $\hat\Theta$ con transformadas rápidas de Fourier: el rotacional se calcula en
+        el espacio recíproco y la multiplicación por $\varepsilon^{-1}$ en el espacio real. El
+        coste por iteración es $O(N\log N)$, con $N=32^3$ puntos a resolución
+        \SI{32}{px/a}.
+  \item Suaviza las interfaces con un promedio de subpíxel (tensor de permitividad efectivo,
+        malla de 3), lo que acelera la convergencia en resolución.
+  \item Arranca cada $\mathbf k$ desde los autovectores del punto anterior (\emph{warm
+        start}).
+\end{itemize}
+Se usó una tolerancia de \num{1e-8} y una resolución piloto de \SI{32}{px/a}, con controles
+puntuales a 64 y \SI{96}{px/a}.
+
+En el plano $k_y=0$, MPB puede restringir la base a un sector de \My\ (\texttt{run\_yeven}
+o \texttt{run\_yodd}), lo que separa directamente las bandas de cada paridad. La convención
+se auditó reflejando la componente $E_y$ del campo calculado en la malla de Yee. Por el
+desfase de la malla, la reflexión discreta es $j\mapsto -j \bmod N_y$. En
+$\mathbf k=(0.25,0,0)$, los ocho modos EVEN-Y dieron solapamientos de espejo entre
+$-0.998$ y $-0.988$ ($E_y$ impar), y los ocho ODD-Y, entre $0.99999$ y $1$ ($E_y$ par).
+
+\subsection{Muestreo y criterio de brecha}
+
+Se muestreó una malla regular del plano $k_y=0$ con $k_x,k_z\in[-\tfrac12,\tfrac12]$, desde
+$17\times17$ hasta $101\times33$ puntos ($k_x\times k_z$). Para cada sector $\sigma$, con las
+frecuencias de cada $\mathbf k$ ordenadas, se define el margen entre bandas adyacentes
+\begin{equation}
+  \Delta^\sigma_{n,n+1}=\min_{\mathbf k}\,\omega^\sigma_{n+1}(\mathbf k)-\max_{\mathbf k}\,\omega^\sigma_{n}(\mathbf k),
+\end{equation}
+donde el mínimo y el máximo se toman sobre los puntos muestreados. Un margen positivo es un
+intervalo sin modos del sector $\sigma$. Se acepta como \emph{candidato de brecha de
+simetría} si las bandas del sector opuesto cubren ese intervalo. Como la malla es discreta,
+un candidato no demuestra una brecha en el plano continuo: hay que comprobar que se mantiene
+al refinar la malla en $\mathbf k$ y la resolución espacial. La banda más alta calculada no
+se usa en ningún criterio, porque el solucionador puede saltarse un modo en ella
+(sección~\ref{sec:optimizacion}).

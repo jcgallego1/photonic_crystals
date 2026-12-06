@@ -1,0 +1,155 @@
+\section{Marco teórico}\label{sec:teoria}
+
+\subsection{Ecuación maestra para medios dieléctricos periódicos}
+
+Consideramos un medio sin fuentes, lineal, isótropo, sin pérdidas y no dispersivo, con
+permitividad relativa $\varepsilon(\mathbf r)$ real y permeabilidad $\mu_0$. Con campos
+armónicos $\mathbf H(\mathbf r,t)=\mathbf H(\mathbf r)e^{-i\omega t}$, las ecuaciones de
+Maxwell se reducen a la ecuación maestra~\cite{joannopoulos2008}
+\begin{equation}
+  \hat\Theta\,\mathbf H \equiv
+  \nabla\times\!\left(\frac{1}{\varepsilon(\mathbf r)}\nabla\times\mathbf H\right)
+  = \left(\frac{\omega}{c}\right)^{\!2}\mathbf H,
+  \qquad \nabla\cdot\mathbf H = 0,
+  \label{eq:maestra}
+\end{equation}
+y el campo eléctrico se recupera como
+$\mathbf E = \frac{i}{\omega\varepsilon_0\varepsilon}\nabla\times\mathbf H$. Con el producto
+interno $\langle\mathbf F,\mathbf G\rangle=\int\mathbf F^*\!\cdot\mathbf G\,d^3r$, el
+operador $\hat\Theta$ es hermítico y semidefinido positivo. Por tanto, las frecuencias
+$\omega^2$ son reales y no negativas, y los modos con frecuencias distintas son ortogonales.
+Además vale un principio variacional: el modo fundamental minimiza el cociente de Rayleigh
+\begin{equation}
+  U[\mathbf H]=\frac{\langle\mathbf H,\hat\Theta\mathbf H\rangle}{\langle\mathbf H,\mathbf H\rangle}
+  =\frac{\int \varepsilon^{-1}\lvert\nabla\times\mathbf H\rvert^2\,d^3r}{\int\lvert\mathbf H\rvert^2\,d^3r},
+  \label{eq:rayleigh}
+\end{equation}
+y cada modo superior lo minimiza dentro del subespacio ortogonal a los anteriores. Este es
+el principio que usa MPB. También explica por qué las bandas bajas concentran su energía
+eléctrica en las regiones de mayor $\varepsilon$.
+
+\paragraph{Invariancia de escala.} Si $\varepsilon'(\mathbf r)=\varepsilon(\mathbf r/s)$,
+los modos son $\mathbf H(\mathbf r/s)$ con frecuencia $\omega/s$. Por eso las frecuencias se
+expresan en la forma adimensional
+\begin{equation}
+  \frac{\omega a}{2\pi c}=\frac{a}{\lambda}\equiv \fac ,
+\end{equation}
+donde $a$ es la constante de red. Elegir $a$ al final del cálculo traslada las bandas a
+cualquier rango espectral, siempre que los índices no dependan de la longitud de onda.
+
+\subsection{Teorema de Bloch y zona de Brillouin}
+
+Si $\varepsilon(\mathbf r+\mathbf R)=\varepsilon(\mathbf r)$ para todo vector $\mathbf R$ de la
+red, los modos pueden escribirse como ondas de Bloch,
+\begin{equation}
+  \mathbf H_{n\mathbf k}(\mathbf r)=e^{i\mathbf k\cdot\mathbf r}\,\mathbf u_{n\mathbf k}(\mathbf r),
+  \qquad \mathbf u_{n\mathbf k}(\mathbf r+\mathbf R)=\mathbf u_{n\mathbf k}(\mathbf r),
+\end{equation}
+donde $\mathbf u_{n\mathbf k}$ satisface
+$(\nabla+i\mathbf k)\times\varepsilon^{-1}(\nabla+i\mathbf k)\times\mathbf u
+=(\omega/c)^2\mathbf u$ en una sola celda. Para cada $\mathbf k$ el problema queda en un
+dominio finito y su espectro es discreto: las bandas $\omega_n(\mathbf k)$, con
+$n=1,2,\dots$ En una red cúbica de periodo $a$, la red recíproca está generada por
+$\mathbf b_i=(2\pi/a)\hat{\mathbf e}_i$, y basta tomar $\mathbf k$ en la primera zona de
+Brillouin, que en coordenadas reducidas es $k_i\in[-\tfrac12,\tfrac12]$ (en unidades de
+$2\pi/a$). Los puntos de alta simetría que usamos son $\Gamma=(0,0,0)$ y
+$X=(\tfrac12,0,0)$.
+
+\subsection{Simetría espejo y paridad de los modos}
+
+Sea $R$ una operación puntual que deja invariante la estructura,
+$\varepsilon(R\mathbf r)=\varepsilon(\mathbf r)$. El operador que actúa sobre el campo
+eléctrico (un vector polar),
+\begin{equation}
+  (\hat O_R\mathbf E)(\mathbf r)=R\,\mathbf E(R^{-1}\mathbf r),
+\end{equation}
+conmuta con el problema de autovalores y transforma un modo de Bloch con vector $\mathbf k$
+en otro con vector $R\mathbf k$ y la misma frecuencia. Para el espejo
+\begin{equation}
+  M_y:(x,y,z)\mapsto(x,-y,z),\qquad M_y:(k_x,k_y,k_z)\mapsto(k_x,-k_y,k_z),
+\end{equation}
+el plano recíproco $k_y=0$ queda invariante. Como $\hat O_{M_y}^2=1$, en ese plano los modos
+pueden elegirse como autoestados de $\hat O_{M_y}$ con autovalor $\sigma=\pm1$:
+\begin{equation}
+  \big(E_x,\,E_y,\,E_z\big)(x,-y,z)=\sigma\big(E_x,\,-E_y,\,E_z\big)(x,y,z).
+  \label{eq:paridad}
+\end{equation}
+La ecuación~\eqref{eq:paridad} contiene una sutileza importante: la componente normal al
+espejo, $E_y$, tiene la paridad espacial \emph{opuesta} a la del campo vectorial. Si el campo
+es par ($\sigma=+1$), $E_x$ y $E_z$ son funciones pares de $y$ y $E_y$ es impar, y al revés
+si $\sigma=-1$. Yang \textit{et al.} nombran los sectores por la paridad de $E_y$; basta
+especificar una componente, porque las ecuaciones de Maxwell fijan la de las
+demás~\cite{yang2026}. MPB, en cambio, los nombra por la paridad del campo vectorial. En este
+informe la correspondencia es
+\begin{equation}
+  \text{MPB EVEN-Y}\;\Longleftrightarrow\;E_y\ \text{impar},\qquad
+  \text{MPB ODD-Y}\;\Longleftrightarrow\;E_y\ \text{par},
+\end{equation}
+y se verificó numéricamente (sección~\ref{sec:metodo}).
+
+\subsection{Brecha de simetría frente a brecha completa}
+
+En el plano $k_y=0$, cada sector de paridad tiene sus propias bandas
+$\omega^\sigma_n(k_x,0,k_z)$. Los dos sectores son independientes: un modo de un sector no se
+acopla con uno del otro mientras la estructura y la excitación respeten \My. Por eso pueden
+aparecer intervalos de frecuencia sin modos en un solo sector:
+\begin{itemize}
+  \item Una \textbf{brecha de simetría} (o de paridad) es un intervalo en el que no hay modos
+        del sector $\sigma$ para ningún $(k_x,0,k_z)$ del plano, pero sí del sector $-\sigma$.
+  \item Una \textbf{brecha completa 3D} exige que no haya modos para ningún $\mathbf k$ de la
+        zona de Brillouin ni para ninguna polarización.
+\end{itemize}
+La primera es mucho menos exigente. En el cristal de Yang \textit{et al.}, el cristal 3D
+completo no tiene brecha, aunque sí presenta una brecha de simetría~\cite{yang2026}. Por ello,
+un intervalo encontrado en una trayectoria o en el plano $k_y=0$ no debe llamarse brecha
+completa.
+
+\subsection{Bandas proyectadas y selectividad en polarización}\label{sec:proyeccion}
+
+Consideremos un cristal truncado por una superficie $z=\text{const}$ e iluminado por una onda
+plana cuyo vector de onda está en el plano $xz$ (por ejemplo, incidencia normal a lo largo de
+$z$, o una incidencia oblicua en ese plano). La periodicidad en $x$ conserva la componente
+paralela $k_x$, mientras que $k_z$ dentro del cristal puede tomar cualquier valor. Una onda
+de frecuencia $\omega$ puede propagarse en el cristal si existe algún modo con ese $k_x$,
+\emph{cualquier} $k_z$ y la paridad adecuada. La magnitud relevante es entonces la
+\emph{banda proyectada sobre $k_z$}:
+\begin{equation}
+  \mathcal B^\sigma(k_x)=\bigcup_{n}\ \big\{\omega^\sigma_n(k_x,0,k_z):\ k_z\in[-\tfrac12,\tfrac12]\big\},
+\end{equation}
+representada como regiones sombreadas sobre la línea $\Gamma$--$X$.
+
+La onda incidente también tiene paridad definida respecto de \My, porque no depende de $y$:
+\begin{itemize}
+  \item Si está polarizada a lo largo de $y$ (polarización $s$ respecto del plano $xz$),
+        $\mathbf E=E_y\hat{\mathbf y}$ y $E_y$ es par: pertenece al sector MPB ODD-Y.
+  \item Si está polarizada en el plano $xz$ (polarización $p$), $E_y=0$ y $E_x,E_z$ son
+        pares: pertenece al sector MPB EVEN-Y.
+\end{itemize}
+Como la superficie y el cristal respetan \My, la paridad se conserva en la dispersión. Si
+$\omega$ cae en la brecha del sector de la onda incidente, en el cristal solo hay campos
+evanescentes para esa polarización. En un cristal semiinfinito la onda se refleja por
+completo; en una muestra finita, la transmisión decae exponencialmente con el espesor. La
+polarización ortogonal sí encuentra modos y puede transmitirse. Si el vector de onda sale del
+plano ($k_y\neq0$), los sectores se mezclan y la selectividad desaparece. Este es el
+mecanismo del reflector de Yang \textit{et al.}: en su diseño la paridad ausente es la de
+$E_y$ par~\cite{yang2026}.
+
+\subsection{Simetrías adicionales usadas en el cálculo}\label{sec:simetrias_extra}
+
+Dos simetrías más reducen el número de puntos $\mathbf k$ que hay que resolver:
+\begin{enumerate}
+  \item \textbf{Inversión temporal.} Con $\varepsilon$ real, $\mathbf H^*_{n\mathbf k}$ es
+        un modo en $-\mathbf k$, así que $\omega_n(\mathbf k)=\omega_n(-\mathbf k)$. Como
+        $\hat O_{M_y}$ es real, el modo conjugado conserva la paridad $\sigma$.
+  \item \textbf{Espejo \Mz.} Cada capa es uniforme en $z$ y la sección es la misma en ambas
+        capas, así que la celda es simétrica respecto del plano medio de cada capa. \Mz\
+        lleva $(k_x,0,k_z)$ a $(k_x,0,-k_z)$ y conmuta con \My, por lo que también
+        conserva el sector.
+\end{enumerate}
+Combinándolas, en cada sector
+\begin{equation}
+  \omega^\sigma_n(\pm k_x,0,\pm k_z)=\omega^\sigma_n(\lvert k_x\rvert,0,\lvert k_z\rvert),
+  \label{eq:reduccion}
+\end{equation}
+de modo que basta resolver el cuadrante $k_x,k_z\ge0$ del plano y obtener el resto por
+reflexión. La sección~\ref{sec:optimizacion} aprovecha esta propiedad.

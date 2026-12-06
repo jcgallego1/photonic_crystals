@@ -1,0 +1,15 @@
+# LaTeX build products (main.pdf is generated with build.sh)
+main.pdf
+*.log
+*.aux
+*.toc
+*.out
+*.synctex.gz
+
+# Secondary outputs of the figure scripts (the PDFs in figuras/ are versioned)
+figuras/*.png
+figuras/*.json
+
+# Python
+__pycache__/
+*.py[cod]

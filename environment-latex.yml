@@ -1,0 +1,7 @@
+# Isolated LaTeX environment (Tectonic downloads packages on first use).
+# Create inside WSL:  mamba env create -p ~/envs/photonic-latex -f informe/environment-latex.yml
+name: photonic-latex
+channels:
+  - conda-forge
+dependencies:
+  - tectonic

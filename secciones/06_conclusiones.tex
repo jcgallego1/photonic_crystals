@@ -1,0 +1,54 @@
+\section{Conclusiones y trabajo futuro}\label{sec:conclusiones}
+
+\begin{enumerate}
+  \item El espejo \My\ divide los modos de Bloch del plano $k_y=0$ en dos sectores
+        independientes. Una brecha en un solo sector, proyectada sobre $k_z$, basta para que
+        una polarización incidente en ese plano no pueda propagarse en el cristal. Este es el
+        mecanismo del reflector de Yang \textit{et al.}, y no requiere una brecha completa 3D.
+  \item Con los materiales provisionales del proyecto (TiO$_2$/SiO$_2$) no se encontró ninguna
+        brecha de simetría en el plano muestreado, en ninguna de las tres geometrías. Para
+        seguir por esta vía hace falta un par de materiales con mayor contraste o un
+        apilamiento y una fracción de llenado distintos.
+  \item El caso ideal de la Fig.~1b de Yang se reproduce cualitativamente: G0 presenta una
+        brecha $E_y$ par de \num{0.6761}--\num{0.6877}~\fac, estable al refinar el muestreo.
+        La comparación con la Fig.~2 sigue sin resolverse: MPB encuentra un modo $E_y$ par
+        dentro del intervalo que el artículo marca sin modos, y el cambio de índices dentro
+        de la incertidumbre de lectura no lo elimina.
+  \item La forma de la sección influye mucho, aun con igual área y la misma simetría. Con los
+        parámetros de la Fig.~1b, el trapecio y la elipse reducen la brecha 4--5 entre 7 y 10
+        veces respecto del triángulo, pero abren brechas nuevas: una $E_y$ impar cerca de
+        \num{0.707}~\fac\ y una $E_y$ par entre las bandas 7 y 8. Las siete brechas
+        sobreviven a \SI{96}{px/a}, con bordes convergidos a menos de \num{5e-4}~\fac. Por
+        tanto, la forma puede elegir qué polarización se bloquea y en qué rango, no solo
+        cuánto.
+  \item El muestreo paralelo con reducción por simetría reproduce el código original con
+        diferencias $\lesssim\num{1e-5}$~\fac\ y es unas 77 veces más rápido. Esto hace
+        viables mallas densas, refinamientos de resolución y barridos de parámetros en
+        tiempos de minutos.
+  \item La reflectancia de una pila de cinco periodos, calculada con Meep, reproduce la
+        estructura de la Fig.~S1 del artículo. Donde el sector acoplado no tiene modos, la
+        reflectancia media es de \num{0.83} (TE) y \num{0.87} (TM), frente a unos
+        \num{0.55} donde sí los tiene. Lo contrario no se cumple: también hay reflexión alta
+        sobre bandas proyectadas que la pila finita apenas excita. Para incidencia oblicua
+        con condiciones de Bloch hizo falta sustituir la PML por un absorbedor gradual,
+        porque la PML amplificaba un modo evanescente guiado por la pila.
+\end{enumerate}
+
+\paragraph{Limitaciones.} Todos los resultados se obtuvieron sobre mallas discretas del plano
+$k_y=0$. No demuestran brechas en el plano continuo ni clasifican la zona de Brillouin 3D. Los
+materiales se modelan sin dispersión ni pérdidas, y el fondo $n=1$ es un supuesto. A 64 y
+\SI{96}{px/a} los bordes se refinaron con sondas en torno a los extremos hallados a
+\SI{32}{px/a}, no con una proyección completa del plano. La reflectancia se calculó por
+FDTD a \SI{24}{px/a} con un tiempo de simulación fijo. Las resonancias más agudas y los
+órdenes de difracción rasantes conservan la energía con errores de varios por ciento.
+
+\paragraph{Trabajo futuro.} Los pasos siguientes son:
+\begin{itemize}
+  \item cerrar la elección de materiales y escala del proyecto, aprovechando el código
+        rápido para barrer $f$, $h$ y los índices;
+  \item repetir el mapa de reflectancia para G1 y G2, cuyas brechas estrechas pondrán a
+        prueba la resolución en frecuencia y el número de periodos;
+  \item separar la reflexión especular (orden cero) de la total, para compararla con la
+        medida en transmisión del artículo;
+  \item añadir el analizador y el cálculo de color previstos en las fases siguientes.
+\end{itemize}
