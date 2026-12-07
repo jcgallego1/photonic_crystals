@@ -32,6 +32,16 @@
         sobre bandas proyectadas que la pila finita apenas excita. Para incidencia oblicua
         con condiciones de Bloch hizo falta sustituir la PML por un absorbedor gradual,
         porque la PML amplificaba un modo evanescente guiado por la pila.
+  \item Para un ángulo de incidencia fijo, la reflexión la decide la brecha por columna
+        $k_x$, de \numrange{0.03}{0.05}~\fac\ en $k_x=0$, y no la brecha común a todo el
+        plano. La correlación entre ausencia de modos y reflexión alta se cumple en las tres
+        formas ($\bar R=\numrange{0.83}{0.94}$ sin modos). Cinco periodos bastan en las
+        brechas anchas, pero las estrechas necesitan unos diez para llegar a $R\approx1$.
+  \item La forma decide si la reflexión es selectiva en polarización. El trapecio y la elipse
+        reflejan las dos polarizaciones con $R>0.9$ en el \SI{45}{\percent} y el
+        \SI{26}{\percent} del mapa, frente al \SI{4}{\percent} del triángulo. Las zonas que
+        reflejan solo una polarización son pequeñas en las tres formas (\SIrange{1}{5}{\percent}).
+        G0 y G2 tienen ventanas solo-TE en incidencia normal y G1 ninguna.
 \end{enumerate}
 
 \paragraph{Limitaciones.} Todos los resultados se obtuvieron sobre mallas discretas del plano
@@ -46,8 +56,9 @@ FDTD a \SI{24}{px/a} con un tiempo de simulación fijo. Las resonancias más agu
 \begin{itemize}
   \item cerrar la elección de materiales y escala del proyecto, aprovechando el código
         rápido para barrer $f$, $h$ y los índices;
-  \item repetir el mapa de reflectancia para G1 y G2, cuyas brechas estrechas pondrán a
-        prueba la resolución en frecuencia y el número de periodos;
+  \item calcular la reflectancia a mayor resolución espacial (al menos \SI{32}{px/a}), para
+        eliminar el desfase de unos \num{0.006}~\fac\ respecto de MPB y resolver las
+        brechas de \num{0.001}~\fac\ de G1 y G2;
   \item separar la reflexión especular (orden cero) de la total, para compararla con la
         medida en transmisión del artículo;
   \item añadir el analizador y el cálculo de color previstos en las fases siguientes.

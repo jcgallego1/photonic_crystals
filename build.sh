@@ -12,6 +12,7 @@ cd "$HERE"
 if [ "${1:-}" = "--figuras" ]; then
     "$PY" scripts/generar_figuras.py
     "$PY" scripts/plot_fig_s1.py > /dev/null
+    "$PY" scripts/plot_formas.py > /dev/null
 fi
 "$TECTONIC" --keep-logs main.tex
 echo "PDF: $HERE/main.pdf"

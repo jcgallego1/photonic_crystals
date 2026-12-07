@@ -278,3 +278,97 @@ implica ausencia de modos. Las bandas de la izquierda tampoco coinciden en detal
 publicadas, como ya ocurría con la Fig.~2. MPB encuentra modos del sector par en intervalos
 que el artículo muestra vacíos. La forma de la
 región de reflexión alta en TE, en cambio, sí coincide con la publicada.
+
+\subsection{Efecto de la forma en la reflexión}\label{sec:formas_reflexion}
+
+Se repitió el cálculo de la sección~\ref{sec:figs1} para el trapecio G1 y la elipse G2, con
+los mismos parámetros ideales. Como sus brechas en el plano miden solo
+\numrange{0.001}{0.002}~\fac\ (tabla~\ref{tab:refinadas}), se afinó el muestreo en
+frecuencia a \num{0.0005}~\fac, en la banda $0.59$--$0.86$~\fac. Con un tiempo de
+simulación de 2500, la resolución espectral es de unos \num{4e-4}~\fac. Se usaron 21 valores
+de $k_x\in[0,0.5]$. Para ver cuántos periodos hacen falta, se calcularon además pilas de 10
+y 20 periodos en $k_x=0$ y $0.1$ (G0 solo con 10). La campaña completa, de 104 simulaciones,
+tardó \SI{9.2}{h} con unos 30 procesos.
+
+\paragraph{Brecha por columna frente a brecha en el plano.} Para una dirección de incidencia
+dada, $k_x$ se conserva pero $k_z$ no, porque la pila es finita en $z$. La onda incidente no
+puede propagarse si el sector acoplado no tiene modos en esa columna $k_x$ para ningún $k_z$.
+Esa \emph{brecha por columna} es la que decide la reflexión a un ángulo fijo, y es mucho más
+ancha que la brecha común a todo el plano de las tablas~\ref{tab:variantes}
+y~\ref{tab:refinadas}. En $k_x=0$ alcanza \numrange{0.03}{0.05}~\fac\ en las tres
+geometrías. La brecha en el plano es la parte que no depende del ángulo dentro del plano de
+simetría.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_formas_mapas.pdf}
+  \caption{Bandas proyectadas (izquierda) y reflectancia de cinco periodos con las bandas
+  superpuestas (derecha) para G0, G1 y G2 con los parámetros de la Fig.~1b. Mismo formato que
+  la figura~\ref{fig:figs1}. G0 tiene 41 columnas $k_x$ y G1 y G2 tienen 21.}
+  \label{fig:formas_mapas}
+\end{figure}
+
+\paragraph{Correlación entre modos y reflexión.} La figura~\ref{fig:formas_mapas} y la
+tabla~\ref{tab:formas} muestran que la correlación encontrada para G0 se mantiene en las
+otras formas, e incluso es más marcada. Donde el sector acoplado no tiene modos, la
+reflectancia media de G1 y G2 está entre \num{0.88} y \num{0.94}, y entre el \SI{68}{\percent}
+y el \SI{85}{\percent} de esos puntos supera $R=0.9$. Las regiones sin modos ocupan además una
+fracción mayor de la ventana en G1 y G2 que en G0, sobre todo en TE.
+
+\begin{table}[t]
+  \centering
+  \caption{Reflectancia de cinco periodos en la ventana $0.62$--$0.83$~\fac, separada según
+  si el sector acoplado tiene modos (MPB, columna $k_x$). La última columna es la mediana de
+  $|R+T-1|$.}
+  \label{tab:formas}
+  \small
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Geom. & Pol. & $\bar R$ sin modos & $\bar R$ con modos & $R>0.9$ sin modos &
+    Fracción sin modos & $|R+T-1|$ \\
+    \midrule
+    G0 & TE & 0.83 & 0.54 & \SI{58}{\percent} & \SI{36}{\percent} & 0.005 \\
+       & TM & 0.87 & 0.56 & \SI{70}{\percent} & \SI{36}{\percent} & 0.006 \\
+    \midrule
+    G1 & TE & 0.93 & 0.73 & \SI{85}{\percent} & \SI{49}{\percent} & 0.008 \\
+       & TM & 0.89 & 0.64 & \SI{73}{\percent} & \SI{38}{\percent} & 0.006 \\
+    \midrule
+    G2 & TE & 0.94 & 0.67 & \SI{85}{\percent} & \SI{44}{\percent} & 0.008 \\
+       & TM & 0.88 & 0.52 & \SI{68}{\percent} & \SI{35}{\percent} & 0.006 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_formas_periodos.pdf}
+  \caption{Reflectancia en $k_x=0$ y $0.1$ para pilas de 5, 10 y 20 periodos. Las franjas
+  grises marcan las frecuencias en que el sector acoplado a cada polarización no tiene modos
+  en esa columna $k_x$ (MPB, \SI{32}{px/a}). Para G0 solo se calcularon 5 y 10 periodos.}
+  \label{fig:formas_periodos}
+\end{figure}
+
+\paragraph{Número de periodos.} En las brechas por columna anchas, la reflexión ya es casi
+total con cinco periodos, y pasar a 10 o 20 solo añade franjas de Fabry--Pérot en las zonas
+con modos (figura~\ref{fig:formas_periodos}). Las brechas estrechas sí necesitan más
+periodos. En G0, TE, $k_x=0$, la brecha de \numrange{0.676}{0.688}~\fac\ solo alcanza
+$R=0.80$ con cinco periodos, y con diez llega a $0.99$. Lo mismo ocurre en G2, TM, $k_x=0$,
+cerca de \num{0.752}~\fac, donde $R$ pasa de \num{0.82} a \num{0.99}. Con diez periodos, la
+banda con $R>0.95$ de G0 (\numrange{0.670}{0.679}~\fac) queda unos \num{0.006}~\fac\ por
+debajo del intervalo de MPB. Este desplazamiento se debe a que Meep se usó a \SI{24}{px/a} y
+MPB a \SI{32}{px/a}, y es comparable con el ancho de las brechas más estrechas. Por eso las
+brechas de \num{0.001}~\fac\ de G1 y G2 no pueden identificarse por separado en los mapas.
+
+\paragraph{Selectividad en polarización.} Para un polarizador no basta con reflejar mucho:
+hace falta que una polarización se refleje y la otra se transmita. Por debajo del umbral de
+difracción, la fracción del mapa con $R_{TE}>0.9$ y $R_{TM}<0.1$ es del
+\SI{3.9}{\percent} en G0, el \SI{1.4}{\percent} en G1 y el \SI{4.6}{\percent} en G2. El caso
+inverso ($R_{TM}>0.9$, $R_{TE}<0.1$) cubre el \SI{2.9}{\percent}, el \SI{2.7}{\percent} y el
+\SI{1.3}{\percent}. En cambio, la fracción en la que ambas polarizaciones se reflejan con
+$R>0.9$ es del \SI{3.8}{\percent} en G0, el \SI{45}{\percent} en G1 y el \SI{26}{\percent} en
+G2. El trapecio y la elipse se comportan sobre todo como espejos de banda ancha para las dos
+polarizaciones. El triángulo es el que mejor separa una polarización de la otra. En $k_x=0$,
+G0 y G2 tienen ventanas solo-TE en \numrange{0.729}{0.736}~\fac\ y por encima de
+\num{0.77}~\fac, mientras que G1 no tiene ninguna. La forma de la sección decide, por tanto,
+no solo el ancho de la brecha en el plano sino también si la reflexión es selectiva en
+polarización o simplemente alta para ambas.

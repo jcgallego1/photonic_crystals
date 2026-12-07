@@ -42,6 +42,7 @@ $(PDF_MIN): main.pdf
 figuras:
 	"$(PY)" scripts/generar_figuras.py
 	"$(PY)" scripts/plot_fig_s1.py > /dev/null
+	"$(PY)" scripts/plot_formas.py > /dev/null
 
 comprimir: $(PAQUETE)
 
