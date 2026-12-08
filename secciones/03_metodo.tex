@@ -7,23 +7,26 @@ transversal del motivo, rodeada de un fondo con $n=1$. La columna tiene dos capa
 inferior, de índice bajo, con espesor $(1-h)a$, y la superior, de índice alto, con espesor
 $ha$. La misma sección se repite en ambas capas con la misma orientación, y el apilamiento
 es periódico en $z$. Las tres secciones comparadas tienen la misma área y son simétricas
-respecto de $y=0$ (figura~\ref{fig:geometria}):
+respecto de $y=0$ (\cref{fig:geometria}):
 \begin{itemize}
-  \item \textbf{G0} es el triángulo de Yang \textit{et al.}, con base y altura $fa$.
+  \item \textbf{G0} es el triángulo de Yang \textit{et al.}~\cite{yang2026}, con base y altura $fa$.
   \item \textbf{G1} es un trapecio con bases paralelas a $y$ en razón $2{:}1$ y separación
         $fa$.
   \item \textbf{G2} es una elipse con eje mayor en $x$ y razón de ejes $1.5$. Además de \My,
         tiene simetría respecto de $x=0$.
 \end{itemize}
-G1 y G2 son variantes propuestas en este proyecto, no motivos del artículo. Se usaron dos
-juegos de parámetros (tabla~\ref{tab:parametros}): el del proyecto, tomado de la Fig.~2 de
-Yang ($f=0.415$, $h=0.7$), y el del caso ideal de su Fig.~1b ($f=0.75$, $h=0.25$), que sirve
-como control positivo.
+G1 y G2 son variantes propuestas en este proyecto, no motivos del artículo~\cite{yang2026}. Se usaron dos
+juegos de parámetros (\cref{tab:parametros}): el del proyecto, tomado de la Fig.~2 de
+Yang~\cite{yang2026} ($f=0.415$, $h=0.7$), y el del caso ideal de su Fig.~1b ($f=0.75$, $h=0.25$), que sirve
+como control positivo. La \cref{fig:sistema} resume cómo se construye el cristal a partir de
+la celda, cómo incide la onda y qué direcciones de $\mathbf k$ intervienen en el cálculo.
+
+\input{figuras/diagrama_sistema}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_geometria.pdf}
-  \caption{Secciones transversales de G0, G1 y G2 con los parámetros de la Fig.~1b
+  \caption{Secciones transversales de G0, G1 y G2 con los parámetros de la Fig.~1b~\cite{yang2026}
   ($f=0.75$, igual área $0.28125\,a^2$) y corte $y=0$ de la celda de G0. La línea
   discontinua marca el plano espejo \My.}
   \label{fig:geometria}
@@ -40,8 +43,8 @@ como control positivo.
     Modelo & $f$ & $h$ & $n_\text{alto}$ & $n_\text{bajo}$ & Uso \\
     \midrule
     Proyecto (provisional) & 0.415 & 0.7 & 2.30 (TiO$_2$) & 1.46 (SiO$_2$) & Materiales del proyecto, cerca de \SI{550}{nm}. \\
-    Yang Fig.~2 & 0.415 & 0.7 & 2.9 (SRN) & 1.8 (SPN) & Referencia con $a=\SI{850}{nm}$ y valores nominales del pie de figura. \\
-    Yang Fig.~1b (ideal) & 0.75 & 0.25 & 3.5 & 1.5 & Control positivo y comparación de G0, G1 y G2. \\
+    Yang~\cite{yang2026}, Fig.~2 & 0.415 & 0.7 & 2.9 (SRN) & 1.8 (SPN) & Referencia con $a=\SI{850}{nm}$ y valores nominales del pie de figura. \\
+    Yang~\cite{yang2026}, Fig.~1b (ideal) & 0.75 & 0.25 & 3.5 & 1.5 & Control positivo y comparación de G0, G1 y G2. \\
     \bottomrule
   \end{tabularx}
 \end{table}

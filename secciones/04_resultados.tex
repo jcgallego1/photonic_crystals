@@ -6,7 +6,7 @@ Con los índices provisionales (TiO$_2$ 2.30 y SiO$_2$ 1.46), las tres geometrí
 calcularon con 16 bandas, a \SI{32}{px/a}, en mallas de $17\times17$ y $33\times33$ del plano
 $k_y=0$. Tras ordenar las frecuencias de cada punto, ninguna combinación de geometría y
 sector presentó un margen positivo. El par más cercano a abrirse fue siempre el 4--5
-(figura~\ref{fig:margenes}). Los márgenes siguieron siendo negativos al refinar de
+(\cref{fig:margenes}). Los márgenes siguieron siendo negativos al refinar de
 $17\times17$ a $33\times33$, y las frecuencias de los puntos comunes cambiaron como máximo
 \num{7.1e-6}~\fac.
 
@@ -28,19 +28,19 @@ clasifica la zona de Brillouin completa.
 
 \subsection{Referencia Fig.~2 de Yang: discrepancia sin resolver}
 
-Con los valores nominales de la Fig.~2 (SRN 2.9, SPN 1.8, $f=0.415$, $h=0.7$), la línea
+Con los valores nominales de la Fig.~2~\cite{yang2026} (SRN 2.9, SPN 1.8, $f=0.415$, $h=0.7$), la línea
 $\Gamma$--$X$ con $k_z=0$ mostró un intervalo sin modos EVEN-Y de \num{0.655} a
 \num{0.721}~\fac. Ese candidato desaparece al proyectar sobre $k_z$. En la malla $17\times17$
 del plano no hay margen positivo en ningún sector: el mejor es $-0.0174$~\fac\ en EVEN-Y,
 bandas 4--5. Esto ilustra por qué la trayectoria de alta simetría no basta.
 
-Yang asocia la respuesta de su Fig.~2 a la ventana de \SIrange{1340}{1400}{nm}
+Yang~\cite{yang2026} asocia la respuesta de su Fig.~2 a la ventana de \SIrange{1340}{1400}{nm}
 ($a/\lambda\approx0.607$--$0.634$). En esa ventana, MPB encuentra un modo con $E_y$ par, que
 es la paridad que debería faltar. En $\mathbf k=(0.375,0,0.25)$ el modo vale
 $0.621304$~\fac\ a \SI{64}{px/a}. Se desplaza solo \num{2.3e-4}~\fac\ entre 32 y
 \SI{64}{px/a}, y la auditoría de campo confirma su paridad (solapamiento $0.99999998$).
 Al superponerlo a la envolvente digitalizada de la Fig.~2a, cae claramente dentro del
-intervalo que el artículo marca sin modos (figura~\ref{fig:yang2}).
+intervalo que el artículo marca sin modos (\cref{fig:yang2}).
 
 \begin{figure}[h]
   \centering
@@ -56,18 +56,18 @@ los índices leídos de la Fig.~S3 del suplemento cerca de \SI{1368}{nm}:
 $n_\text{SRN}=2.76\pm0.02$ y $n_\text{SPN}=1.84\pm0.02$, en una malla $3\times3$ de índices
 a \SI{64}{px/a}. El modo se desplaza a $0.6234$--$0.6244$~\fac, pero no desaparece en ninguna
 combinación. El cambio entre 64 y \SI{96}{px/a} es de unos \num{1.2e-5}~\fac. La causa sigue
-sin identificar. Las candidatas son tres: el artículo usa FEM y no MPB; su modelo de material
+sin identificar. Las candidatas son tres: el artículo~\cite{yang2026} usa FEM y no MPB; su modelo de material
 podría incluir dispersión y pérdidas medidas; y ni el fondo ni otros detalles de la celda
 están confirmados. No se dispone de las autofrecuencias tabuladas del artículo para una
 comparación directa.
 
 \subsection{Control positivo: caso ideal de la Fig.~1b}
 
-Con los parámetros ideales de la Fig.~1b ($n=3.5/1.5$, $f=0.75$, $h=0.25$), G0 sí presenta
+Con los parámetros ideales de la Fig.~1b~\cite{yang2026} ($n=3.5/1.5$, $f=0.75$, $h=0.25$), G0 sí presenta
 una brecha de simetría. Faltan los modos con $E_y$ par (sector ODD-Y) entre las bandas 4 y 5,
-y el sector $E_y$ impar cubre el intervalo con su banda 4 (figura~\ref{fig:g0}). Este es el
+y el sector $E_y$ impar cubre el intervalo con su banda 4 (\cref{fig:g0}). Este es el
 comportamiento que describe el artículo: la brecha está en los modos $E_y$ par y abarca todo
-el rango de $k_x$~\cite{yang2026}. La tabla~\ref{tab:fig1b} muestra que el intervalo es
+el rango de $k_x$~\cite{yang2026}. La \cref{tab:fig1b} muestra que el intervalo es
 estable al refinar el muestreo. Los bordes bajan entre \num{1.2e-3} y \num{1.4e-3}~\fac\ entre 32 y
 \SI{96}{px/a}, mientras que el ancho cambia menos de \num{2.2e-4}~\fac.
 
@@ -106,8 +106,8 @@ estable al refinar el muestreo. Los bordes bajan entre \num{1.2e-3} y \num{1.4e-
 
 Se calcularon las tres geometrías con los parámetros ideales en la malla densa $101\times33$
 (12 bandas, \SI{32}{px/a}). Las tres conservan una brecha $E_y$ par entre las bandas 4 y 5,
-pero su ancho depende mucho de la forma (tabla~\ref{tab:variantes} y
-figura~\ref{fig:variantes}). El triángulo G0 tiene un ancho relativo del \SI{1.7}{\percent}.
+pero su ancho depende mucho de la forma (\cref{tab:variantes} y
+\cref{fig:variantes}). El triángulo G0 tiene un ancho relativo del \SI{1.7}{\percent}.
 Con igual área y la misma simetría \My, el trapecio y la elipse lo reducen a
 \SI{0.27}{\percent} y \SI{0.18}{\percent}, es decir, unas 6 y 10 veces menos.
 
@@ -115,7 +115,7 @@ Las variantes también abren brechas que G0 no tiene en el rango calculado. Hay 
 brecha estrecha de los modos $E_y$ \emph{impar} cerca de \num{0.708}~\fac, que filtraría la
 polarización contraria, y una brecha $E_y$ par entre las bandas 7 y 8 cerca de
 \num{0.78}~\fac, más ancha que la 4--5 en ambas variantes. Todas las brechas de la
-tabla~\ref{tab:variantes} se obtuvieron de forma independiente con el código original y con
+\cref{tab:variantes} se obtuvieron de forma independiente con el código original y con
 el código paralelo de la sección~\ref{sec:optimizacion}; sus bordes difieren menos de
 \num{2.5e-5}~\fac. Su refinamiento espacial se presenta en la
 subsección~\ref{sec:refinamiento}.
@@ -159,7 +159,7 @@ subsección~\ref{sec:refinamiento}.
 
 Recalcular el plano completo a \SI{96}{px/a} costaría unas 27 veces más que a
 \SI{32}{px/a}. Por eso los bordes se refinaron con sondas dirigidas, como ya se había hecho
-con G0. Para cada brecha de la tabla~\ref{tab:variantes} se tomaron los cinco puntos de la
+con G0. Para cada brecha de la \cref{tab:variantes} se tomaron los cinco puntos de la
 malla $101\times33$ donde la banda inferior es máxima y los cinco donde la banda superior es
 mínima, junto con sus vecinos inmediatos. Estos puntos se redujeron al cuadrante
 $k_x,k_z\ge0$ mediante la ec.~\eqref{eq:reduccion}. Con ello quedaron entre 11 y 25 puntos
@@ -167,7 +167,7 @@ por borde. En cada punto se resolvió solo el sector ausente, a 64 y a \SI{96}{p
 resoluciones independientes se repartieron en 8 procesos y tardaron \SI{3.1}{h} de reloj
 (\SI{24.9}{h} de CPU).
 
-La tabla~\ref{tab:refinadas} recoge el resultado. Las siete brechas sobreviven a
+La \cref{tab:refinadas} recoge el resultado. Las siete brechas sobreviven a
 \SI{96}{px/a}. Al aumentar la resolución, todos los bordes bajan entre \num{1.0e-3} y
 \num{2.5e-3}~\fac, un desplazamiento casi rígido que cambia poco el ancho. Entre 64 y
 \SI{96}{px/a} los bordes se mueven menos de \num{5e-4}~\fac\ y los anchos menos de
@@ -175,14 +175,14 @@ La tabla~\ref{tab:refinadas} recoge el resultado. Las siete brechas sobreviven a
 estrechas, en cambio, son sensibles a la discretización. La brecha $E_y$ par 4--5 de G1 se
 estrecha de \num{0.00178} a \num{0.00115}~\fac, y la de G2 se ensancha de \num{0.00118} a
 \num{0.00170}~\fac. Así se invierte el orden entre ambas que daba la
-tabla~\ref{tab:variantes}. Lo robusto es que el triángulo tiene una brecha 4--5 entre 7 y 10
+\cref{tab:variantes}. Lo robusto es que el triángulo tiene una brecha 4--5 entre 7 y 10
 veces más ancha que las otras dos formas. Que el trapecio o la elipse quede por delante no es
 significativo a \SI{32}{px/a}.
 
 Las sondas solo evalúan la vecindad de los extremos hallados a \SI{32}{px/a}. Si al refinar
 apareciera un extremo en otra región del plano, no se detectaría. En ese caso el borde
 inferior refinado sería una cota inferior del verdadero y el superior una cota superior, así
-que los anchos de la tabla~\ref{tab:refinadas} son estimaciones optimistas. Que los bordes se
+que los anchos de la \cref{tab:refinadas} son estimaciones optimistas. Que los bordes se
 desplacen casi rígidamente indica que la posición de los extremos no cambia.
 
 \begin{table}[t]
@@ -219,7 +219,7 @@ desplacen casi rígidamente indica que la posición de los extremos no cambia.
 La figura suplementaria~S1 de Yang \textit{et al.}~\cite{yang2026} compara las bandas
 proyectadas del cristal infinito con la reflectancia de una pila de cinco periodos para
 incidencia TE y TM. Así comprueba que las regiones sin modos coinciden con reflexión alta.
-El artículo calculó la reflectancia por RCWA. Aquí se calculó con Meep en el dominio del
+El artículo calculó la reflectancia por RCWA. Aquí se calculó con Meep~\cite{oskooi2010} en el dominio del
 tiempo (FDTD) para G0 con los parámetros ideales de la Fig.~1b.
 
 \paragraph{Montaje.} La celda mide $1\times1$ en $x,y$, con condiciones de Bloch, y contiene
@@ -250,7 +250,7 @@ atenúa peor.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_s1_replica.pdf}
-  \caption{Réplica de la Fig.~S1 de Yang \textit{et al.} para G0 ($n=3.5/1.5$, $h=0.25$,
+  \caption{Réplica de la Fig.~S1 de Yang \textit{et al.}~\cite{yang2026} para G0 ($n=3.5/1.5$, $h=0.25$,
   $F=0.75$). Izquierda: bandas proyectadas en $k_z$ a lo largo de $X$--$\Gamma$--$X$. La mitad
   izquierda muestra el sector $E_y$ impar (\emph{Odd} en el artículo) y la derecha el $E_y$
   par (\emph{Even}). Centro: reflectancia de cinco periodos calculada con Meep, TM a la
@@ -259,8 +259,8 @@ atenúa peor.
   \label{fig:figs1}
 \end{figure}
 
-\paragraph{Resultado.} La figura~\ref{fig:figs1} reproduce la estructura de la Fig.~S1
-publicada. En TE aparece una región amplia de reflexión casi total que baja desde
+\paragraph{Resultado.} La \cref{fig:figs1} reproduce la estructura de la Fig.~S1
+publicada~\cite{yang2026}. En TE aparece una región amplia de reflexión casi total que baja desde
 $\approx0.79$~\fac\ en $\Gamma$ hasta $\approx0.67$~\fac\ hacia $|k_x|\approx0.3$, y en TM
 otra a \numrange{0.74}{0.80}~\fac\ cerca de $X$. Para cuantificar la correlación se clasificó
 cada punto $(k_x,f)$ del mapa según si el sector acoplado tiene o no modos en esa columna. La
@@ -276,14 +276,14 @@ $k_z$ incluye modos que la pila finita, de cinco periodos y con interfaz plana, 
 excita. Por tanto, la ausencia de modos implica reflexión alta, pero la reflexión alta no
 implica ausencia de modos. Las bandas de la izquierda tampoco coinciden en detalle con las
 publicadas, como ya ocurría con la Fig.~2. MPB encuentra modos del sector par en intervalos
-que el artículo muestra vacíos. La forma de la
+que el artículo~\cite{yang2026} muestra vacíos. La forma de la
 región de reflexión alta en TE, en cambio, sí coincide con la publicada.
 
 \subsection{Efecto de la forma en la reflexión}\label{sec:formas_reflexion}
 
 Se repitió el cálculo de la sección~\ref{sec:figs1} para el trapecio G1 y la elipse G2, con
 los mismos parámetros ideales. Como sus brechas en el plano miden solo
-\numrange{0.001}{0.002}~\fac\ (tabla~\ref{tab:refinadas}), se afinó el muestreo en
+\numrange{0.001}{0.002}~\fac\ (\cref{tab:refinadas}), se afinó el muestreo en
 frecuencia a \num{0.0005}~\fac, en la banda $0.59$--$0.86$~\fac. Con un tiempo de
 simulación de 2500, la resolución espectral es de unos \num{4e-4}~\fac. Se usaron 21 valores
 de $k_x\in[0,0.5]$. Para ver cuántos periodos hacen falta, se calcularon además pilas de 10
@@ -294,8 +294,8 @@ tardó \SI{9.2}{h} con unos 30 procesos.
 dada, $k_x$ se conserva pero $k_z$ no, porque la pila es finita en $z$. La onda incidente no
 puede propagarse si el sector acoplado no tiene modos en esa columna $k_x$ para ningún $k_z$.
 Esa \emph{brecha por columna} es la que decide la reflexión a un ángulo fijo, y es mucho más
-ancha que la brecha común a todo el plano de las tablas~\ref{tab:variantes}
-y~\ref{tab:refinadas}. En $k_x=0$ alcanza \numrange{0.03}{0.05}~\fac\ en las tres
+ancha que la brecha común a todo el plano de las
+\cref{tab:variantes,tab:refinadas}. En $k_x=0$ alcanza \numrange{0.03}{0.05}~\fac\ en las tres
 geometrías. La brecha en el plano es la parte que no depende del ángulo dentro del plano de
 simetría.
 
@@ -304,12 +304,12 @@ simetría.
   \includegraphics[width=\linewidth]{fig_formas_mapas.pdf}
   \caption{Bandas proyectadas (izquierda) y reflectancia de cinco periodos con las bandas
   superpuestas (derecha) para G0, G1 y G2 con los parámetros de la Fig.~1b. Mismo formato que
-  la figura~\ref{fig:figs1}. G0 tiene 41 columnas $k_x$ y G1 y G2 tienen 21.}
+  la \cref{fig:figs1}. G0 tiene 41 columnas $k_x$ y G1 y G2 tienen 21.}
   \label{fig:formas_mapas}
 \end{figure}
 
-\paragraph{Correlación entre modos y reflexión.} La figura~\ref{fig:formas_mapas} y la
-tabla~\ref{tab:formas} muestran que la correlación encontrada para G0 se mantiene en las
+\paragraph{Correlación entre modos y reflexión.} La \cref{fig:formas_mapas} y la
+\cref{tab:formas} muestran que la correlación encontrada para G0 se mantiene en las
 otras formas, e incluso es más marcada. Donde el sector acoplado no tiene modos, la
 reflectancia media de G1 y G2 está entre \num{0.88} y \num{0.94}, y entre el \SI{68}{\percent}
 y el \SI{85}{\percent} de esos puntos supera $R=0.9$. Las regiones sin modos ocupan además una
@@ -350,7 +350,7 @@ fracción mayor de la ventana en G1 y G2 que en G0, sobre todo en TE.
 
 \paragraph{Número de periodos.} En las brechas por columna anchas, la reflexión ya es casi
 total con cinco periodos, y pasar a 10 o 20 solo añade franjas de Fabry--Pérot en las zonas
-con modos (figura~\ref{fig:formas_periodos}). Las brechas estrechas sí necesitan más
+con modos (\cref{fig:formas_periodos}). Las brechas estrechas sí necesitan más
 periodos. En G0, TE, $k_x=0$, la brecha de \numrange{0.676}{0.688}~\fac\ solo alcanza
 $R=0.80$ con cinco periodos, y con diez llega a $0.99$. Lo mismo ocurre en G2, TM, $k_x=0$,
 cerca de \num{0.752}~\fac, donde $R$ pasa de \num{0.82} a \num{0.99}. Con diez periodos, la

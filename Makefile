@@ -13,7 +13,7 @@ export SIM_ROOT
 CALIDAD  ?= ebook
 PDF_MIN  := main_comprimido.pdf
 PAQUETE  := informe.tar.gz
-FUENTES  := main.tex $(wildcard secciones/*.tex) $(wildcard figuras/*.pdf)
+FUENTES  := main.tex $(wildcard secciones/*.tex) $(wildcard figuras/*.pdf) $(wildcard figuras/*.tex)
 CONTENIDO := main.pdf main.tex secciones figuras scripts README.md Makefile environment-latex.yml
 
 .PHONY: all pdf comprimido figuras comprimir clean

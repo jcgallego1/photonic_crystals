@@ -14,7 +14,15 @@
 \sisetup{output-decimal-marker={.}, group-separator={\,}, group-minimum-digits=4}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,babel}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[spanish,noabbrev]{cleveref}
+\crefname{figure}{figura}{figuras}\Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}\Crefname{table}{Tabla}{Tablas}
+\crefname{equation}{ecuación}{ecuaciones}\Crefname{equation}{Ecuación}{Ecuaciones}
+
+\numberwithin{equation}{section}
 
 \graphicspath{{figuras/}}
 \newcommand{\fac}{\ensuremath{fa/c}}
@@ -39,11 +47,11 @@ el problema de autovalores de los modos de Bloch, se clasifica su paridad respec
 en el plano invariante $k_y=0$ y se define la brecha de simetría como el intervalo en que
 solo sobrevive una paridad. Las bandas se calculan con MPB proyectando sobre $k_z$ a lo
 largo de $\Gamma$--$X$. Con los materiales provisionales del proyecto (TiO$_2$/SiO$_2$) no
-aparece ninguna brecha en el plano muestreado. El caso ideal de la Fig.~1b de Yang
+aparece ninguna brecha en el plano muestreado. El caso ideal de la Fig.~1b de Yang~\cite{yang2026}
 ($n=3.5/1.5$) sí presenta una brecha de los modos con $E_y$ par en
 \num{0.6761}--\num{0.6877}~\fac\ para G0. Con esos mismos parámetros, las variantes G1 y G2
 abren brechas entre 7 y 10 veces más estrechas, confirmadas a \SI{96}{px/a}. La reflectancia
-de una pila de cinco periodos calculada con Meep reproduce la Fig.~S1 del artículo. Donde el
+de una pila de cinco periodos calculada con Meep~\cite{oskooi2010} reproduce la Fig.~S1 del artículo~\cite{yang2026}. Donde el
 sector acoplado no tiene modos, la reflectancia media es de \num{0.83}--\num{0.87}, frente a
 unos \num{0.55} fuera de esas regiones. El trapecio y la elipse mantienen esa correlación,
 pero reflejan ambas polarizaciones en buena parte del mapa, mientras que el triángulo es el
@@ -63,20 +71,17 @@ de una proyección densa de unas 13~h a unos 10~min.
 \input{secciones/05_optimizacion}
 \input{secciones/06_conclusiones}
 
+% Numbered in order of first citation (the abstract counts).
 \begin{thebibliography}{9}
 \bibitem{yang2026}
 H.~Yang, K.~Y.~Lee, S.~Park, J.~Noh, K.~Musick, J.~Yu, T.~Santiago-Cruz, C.~F.~Doiron y A.~Cerjan,
 \textit{Polarization-dependent angularly selective dielectric reflector},
 Nat.\ Commun.\ (2026). \href{https://doi.org/10.1038/s41467-026-77529-6}{doi:10.1038/s41467-026-77529-6}.
 
-\bibitem{joannopoulos2008}
-J.~D.~Joannopoulos, S.~G.~Johnson, J.~N.~Winn y R.~D.~Meade,
-\textit{Photonic Crystals: Molding the Flow of Light}, 2.ª ed.\ (Princeton University Press, 2008).
-
-\bibitem{johnson2001}
-S.~G.~Johnson y J.~D.~Joannopoulos,
-\textit{Block-iterative frequency-domain methods for Maxwell's equations in a planewave basis},
-Opt.\ Express \textbf{8}, 173--190 (2001).
+\bibitem{oskooi2010}
+A.~F.~Oskooi, D.~Roundy, M.~Ibanescu, P.~Bermel, J.~D.~Joannopoulos y S.~G.~Johnson,
+\textit{MEEP: A flexible free-software package for electromagnetic simulations by the FDTD method},
+Comput.\ Phys.\ Commun.\ \textbf{181}, 687--702 (2010).
 
 \bibitem{baryshev2006}
 A.~V.~Baryshev, A.~B.~Khanikaev, H.~Uchida y M.~Inoue,
@@ -91,6 +96,15 @@ Opt.\ Quantum Electron.\ (2020). \href{https://doi.org/10.1007/s11082-020-02296-
 Ibarra Miranda \textit{et al.}, \textit{3D-architected gratings for polarization-sensitive,
 nature-inspired structural color}, Nanophotonics \textbf{14} (2025).
 \href{https://doi.org/10.1515/nanoph-2024-0657}{doi:10.1515/nanoph-2024-0657}.
+
+\bibitem{johnson2001}
+S.~G.~Johnson y J.~D.~Joannopoulos,
+\textit{Block-iterative frequency-domain methods for Maxwell's equations in a planewave basis},
+Opt.\ Express \textbf{8}, 173--190 (2001).
+
+\bibitem{joannopoulos2008}
+J.~D.~Joannopoulos, S.~G.~Johnson, J.~N.~Winn y R.~D.~Meade,
+\textit{Photonic Crystals: Molding the Flow of Light}, 2.ª ed.\ (Princeton University Press, 2008).
 \end{thebibliography}
 
 \end{document}

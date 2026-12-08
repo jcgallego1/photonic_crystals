@@ -1,0 +1,122 @@
+% Diagrama del sistema (TikZ): cristal G0, corte y = 0 con la onda incidente y plano k_y = 0.
+\definecolor{nalto}{RGB}{39,126,221}
+\definecolor{naltoS}{RGB}{22,82,160}
+\definecolor{nbajo}{RGB}{189,215,245}
+\definecolor{nbajoS}{RGB}{132,170,222}
+\definecolor{onda}{RGB}{196,58,40}
+\definecolor{kcol}{RGB}{28,120,64}
+% Losa de prisma triangular G0 (f = 0.75) centrada en (cx, cy), entre z0 y z1; colores de cara
+% superior y lateral. Solo se dibujan las caras visibles en esta vista oblicua: la lateral
+% frontal y la superior (pintor: de atrás hacia adelante y de abajo hacia arriba).
+\newcommand{\losa}[6]{%
+  \filldraw[fill=#6, draw=black!60, very thin]
+    (#1-0.375,#2-0.375,#3) -- (#1+0.375,#2,#3) -- (#1+0.375,#2,#4) -- (#1-0.375,#2-0.375,#4) -- cycle;
+  \filldraw[fill=#5, draw=black!60, very thin]
+    (#1-0.375,#2-0.375,#4) -- (#1+0.375,#2,#4) -- (#1-0.375,#2+0.375,#4) -- cycle;}
+\newcommand{\entra}{\tikz[baseline=-0.6ex]{\draw[thin] (0,0) circle (0.9mm);
+  \draw[thin] (-0.64mm,-0.64mm) -- (0.64mm,0.64mm) (-0.64mm,0.64mm) -- (0.64mm,-0.64mm);}}
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[b]{0.40\linewidth}
+    \centering
+    \begin{tikzpicture}[x={(0.95cm,0cm)}, y={(0.6cm,0.42cm)}, z={(0cm,0.85cm)},
+                        line join=round, >={Stealth[length=1.6mm]}, font=\footnotesize]
+      \foreach \cy in {1,0}{
+        \foreach \cx in {0,1,2}{
+          \foreach \p in {0,1,2}{
+            \losa{\cx}{\cy}{\p}{\p+0.75}{nbajo}{nbajoS}
+            \losa{\cx}{\cy}{\p+0.75}{\p+1}{nalto}{naltoS}
+          }}}
+      % periodos en x e y
+      \draw[|<->|, thin] (-0.375,-0.375,-0.35) -- node[below]{$a$} (0.625,-0.375,-0.35);
+      \draw[|<->|, thin] (2.75,0,-0.35) -- node[below right=-1pt]{$a$} (2.75,1,-0.35);
+      % periodo en z y espesores de capa
+      \draw[|<->|, thin] (-0.75,-0.375,0) -- node[left]{$a$} (-0.75,-0.375,1);
+      \draw[densely dotted, thin] (2.375,0,2) -- (2.95,0,2) (2.375,0,2.75) -- (2.95,0,2.75)
+                                  (2.375,0,3) -- (2.95,0,3);
+      \draw[thin, |-|] (2.95,0,2) -- node[right]{$(1-h)a$} (2.95,0,2.75);
+      \draw[thin, -|] (2.95,0,2.75) -- node[right]{$ha$} (2.95,0,3);
+      % onda incidente en el plano xz
+      \draw[->, very thick, onda] (0.2,0,4.75) -- node[left=1pt]{$\mathbf k_\text{inc}$} (0.85,0,3.35);
+      % ejes
+      \begin{scope}[shift={(-1.9,-0.4,2.4)}]
+        \draw[->, thin] (0,0,0) -- (0.55,0,0) node[right=-1pt]{$x$};
+        \draw[->, thin] (0,0,0) -- (0,0.8,0) node[above right=-2pt]{$y$};
+        \draw[->, thin] (0,0,0) -- (0,0,0.6) node[above=-1pt]{$z$};
+      \end{scope}
+    \end{tikzpicture}\\[2pt]
+    {\small (a) Cristal G0 ($3\times2$ celdas, 3 periodos)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.34\linewidth}
+    \centering
+    \begin{tikzpicture}[x=0.5cm, y=0.5cm, >={Stealth[length=1.6mm]}, font=\footnotesize]
+      \foreach \c in {0,1,2,3}{
+        \foreach \p in {0,...,4}{
+          \fill[nbajo] (\c-0.375,\p) rectangle (\c+0.375,\p+0.75);
+          \fill[nalto] (\c-0.375,\p+0.75) rectangle (\c+0.375,\p+1);
+        }
+        \draw[black!60, very thin] (\c-0.375,0) rectangle (\c+0.375,5);
+      }
+      \node[black!55] at (3.4,6.0) {aire};
+      \node[black!55] at (1.0,-0.8) {aire};
+      % N periodos y un periodo
+      \draw[decorate, decoration={brace, amplitude=4pt}] (-0.65,0) --
+        node[left=4pt, align=right]{$N$\\periodos} (-0.65,5);
+      \draw[|<->|, thin] (3.65,3) -- node[right]{$a$} (3.65,4);
+      % onda incidente (theta = 30 grados), reflejada y transmitida
+      \coordinate (P) at (1.5,5);
+      \coordinate (S) at ($(P)+(-1.5,2.598)$);
+      \draw[->, very thick, onda] (S) -- (P);
+      \draw[->, very thick, onda] (P) -- ++(1.1,1.905) node[above right=-2pt]{$R$};
+      \draw[->, very thick, onda] (2.1,0) -- ++(0.85,-1.472) node[below right=-2pt]{$T$};
+      % componentes del vector de onda
+      \draw[->, thick, kcol] (S) -- node[above]{$k_x$ (se conserva)} ++(1.5,0);
+      \draw[->, thick, kcol] ($(S)+(1.5,0)$) -- (P);
+      \node[kcol, right] at (1.45,7.1) {$k_z$};
+      \draw[thin] ($(P)+(0,0.95)$) arc[start angle=90, end angle=120, radius=0.95];
+      \node at ($(P)+(-0.25,1.3)$) {$\theta$};
+      % polarizaciones
+      \node[anchor=east, align=right, inner sep=1pt] at (0.35,5.75)
+        {TE: \entra\ $\mathbf E\parallel\hat y$\\TM: $\mathbf E\in xz$};
+      % ejes
+      \begin{scope}[shift={(-1.3,-1.6)}]
+        \draw[->, thin] (0,0) -- (0.9,0) node[right=-1pt]{$x$};
+        \draw[->, thin] (0,0) -- (0,0.9) node[above=-1pt]{$z$};
+        \node[below left=-1pt] at (0,0) {\entra\,$y$};
+      \end{scope}
+    \end{tikzpicture}\\[2pt]
+    {\small (b) Corte $y=0$ (plano \My)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.24\linewidth}
+    \centering
+    \begin{tikzpicture}[x=2.6cm, y=2.6cm, >={Stealth[length=1.6mm]}, font=\footnotesize]
+      \fill[kcol!14] (0,0) rectangle (0.5,0.5);
+      \draw[thin] (-0.5,-0.5) rectangle (0.5,0.5);
+      \draw[->, thin] (-0.58,0) -- (0.6,0) node[above=-1pt]{$k_x$};
+      \draw[->, thin] (0,-0.58) -- (0,0.6) node[above=-1pt]{$k_z$};
+      \draw[ultra thick, kcol] (0,0) -- (0.5,0);
+      \draw[very thick, onda, dashed] (0.3,-0.5) -- (0.3,0.5);
+      \draw[<->, thin, onda] (0.25,-0.47) -- node[left, align=right, inner sep=1pt]{$k_z$\\libre} (0.25,-0.06);
+      \node[onda, above] at (0.3,0.5) {$k_x$ fijo};
+      \fill (0,0) circle (0.9pt) node[below left=-1pt]{$\Gamma$};
+      \fill (0.5,0) circle (0.9pt) node[below right=-1pt]{$X$};
+      \node[below] at (-0.5,-0.5) {$-\tfrac12$};
+      \node[below] at (0.5,-0.5) {$\tfrac12$};
+    \end{tikzpicture}\\[2pt]
+    {\small (c) Plano $k_y=0$}
+  \end{minipage}
+  \caption{Esquema del sistema. (a) Prismas de sección triangular (G0, $f=0.75$) en una red
+  cúbica de periodo $a$. Cada periodo en $z$ apila una capa de índice bajo (claro), de
+  espesor $(1-h)a$, y una de índice alto (oscuro), de espesor $ha$, con la misma sección; entre
+  los prismas hay aire. Se dibuja $h=0.25$. (b) Corte por el plano espejo $y=0$ de una pila
+  de $N$ periodos iluminada por una onda plana con $\mathbf k_\text{inc}$ en el plano $xz$, a
+  un ángulo $\theta$ de la normal. La componente $k_x=(fa/c)\sin\theta$ (en unidades de
+  $2\pi/a$) se conserva en la reflexión ($R$) y en la transmisión ($T$); $k_z$ no se conserva
+  dentro del cristal. TE tiene $\mathbf E\parallel\hat y$ ($E_y$ par) y TM tiene $\mathbf E$
+  en el plano $xz$. (c) Primera zona de Brillouin en el plano $k_y=0$, en unidades de
+  $2\pi/a$. La banda proyectada de cada $k_x$ se obtiene recorriendo toda su columna en
+  $k_z$, a lo largo de $\Gamma$--$X$ (verde). Por la \cref{eq:reduccion} basta calcular el
+  cuadrante sombreado.}
+  \label{fig:sistema}
+\end{figure}
