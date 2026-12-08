@@ -44,6 +44,63 @@
         G0 y G2 tienen ventanas solo-TE en incidencia normal y G1 ninguna.
 \end{enumerate}
 
+\subsection{Aplicaciones posibles}\label{sec:aplicaciones}
+
+La brecha de simetría da una respuesta que depende a la vez de la polarización y de la
+dirección de incidencia, con materiales dieléctricos y sin necesidad de una resonancia. Los
+resultados sugieren los usos siguientes. Ninguno se demuestra en este informe: son
+posibilidades que habría que evaluar con muestras y materiales concretos.
+\begin{itemize}
+  \item \textbf{Polarizador o divisor de haz selectivo en ángulo.} Es la aplicación que
+        demostraron Yang \textit{et al.}~\cite{yang2026}. La polarización que corresponde a
+        la paridad ausente se refleja y la otra se transmite, pero solo para direcciones de
+        incidencia en el plano espejo; fuera de él ($k_y\neq0$) la selectividad desaparece.
+        A diferencia de un polarizador de rejilla metálica o de absorción, en principio la
+        polarización rechazada no se absorbe sino que se redirige. Entre las formas
+        estudiadas, el triángulo G0 es el mejor candidato: es el que más separa una
+        polarización de la otra y tiene ventanas solo-TE en incidencia normal, en
+        \numrange{0.729}{0.736}~\fac\ y por encima de \num{0.77}~\fac\
+        (\cref{sec:formas_reflexion}).
+  \item \textbf{Espejos dieléctricos para ambas polarizaciones.} El trapecio G1 y la elipse
+        G2 reflejan TE y TM con $R>0.9$ en el \SI{45}{\percent} y el \SI{26}{\percent} del
+        mapa $(k_x,f)$, ya con cinco periodos. Pueden servir como espejos de banda ancha en un
+        intervalo de ángulos dentro del plano $xz$, en los que la forma de la sección ajusta
+        la ventana angular.
+  \item \textbf{Filtros angulares.} La brecha que decide la reflexión cambia con $k_x$, es
+        decir, con el ángulo de incidencia. A una frecuencia fija, la misma pila puede
+        reflejar unas direcciones y transmitir otras. Esto permitiría, por ejemplo, rechazar
+        luz parásita oblicua delante de un detector o limitar el ángulo de visión de una
+        pantalla.
+  \item \textbf{Componentes para el infrarrojo cercano.} Los índices del caso ideal,
+        $n=3.5/1.5$, son próximos a los del silicio y la sílice, que son transparentes por
+        encima de unos \SI{1.1}{\micro\metre}. Si la brecha en el plano de G0
+        (\numrange{0.6761}{0.6877}~\fac) se centra en \SI{1550}{nm}, el periodo resulta
+        $a\approx\SI{1.06}{\micro\metre}$ y la brecha cubre unos \SIrange{1537}{1563}{nm} para
+        todos los ángulos del plano. A un ángulo fijo, la brecha por columna, de
+        \numrange{0.03}{0.05}~\fac\ en incidencia normal, equivale a unos
+        \SIrange{70}{110}{nm}. Yang \textit{et al.}\ trabajaron en esta región, en
+        \SIrange{1340}{1400}{nm} con $a=\SI{850}{nm}$~\cite{yang2026}.
+  \item \textbf{Color estructural sensible a la polarización.} Con $a\approx\SI{400}{nm}$,
+        la brecha de G0 caería en el visible, hacia \SIrange{581}{592}{nm}, y el color
+        reflejado dependería de la polarización y del ángulo, como en las rejillas 3D
+        de~\cite{ibarra2025}. Esto podría servir para marcas de seguridad o pigmentos sin
+        tintes. El obstáculo es el material: en el visible no hay dieléctricos sin pérdidas
+        con $n\approx3.5$, y con TiO$_2$/SiO$_2$ no se encontró brecha
+        (\cref{sec:resultados}). Es la razón por la que el análisis de color queda para una
+        fase posterior.
+\end{itemize}
+
+Todas estas aplicaciones tienen las mismas restricciones. La selectividad solo existe para
+haces cuyo vector de onda está en el plano espejo, así que un haz con dispersión angular en
+$y$ mezcla los sectores y pierde contraste. La estructura exige nanofabricación 3D con capas
+alineadas; Yang \textit{et al.}\ la lograron grabando prismas en capas de nitruro de silicio
+de distinta composición~\cite{yang2026}. Por último, las brechas de \num{0.001}~\fac\ de G1 y
+G2 son más estrechas que el desplazamiento de los bordes al cambiar de 32 a
+\SI{96}{px/a}, de modo que difícilmente sobrevivirían a las tolerancias de fabricación. La
+brecha de G0, unas diez veces más ancha, es la más prometedora en la práctica.
+
+\subsection{Limitaciones y trabajo futuro}
+
 \paragraph{Limitaciones.} Todos los resultados se obtuvieron sobre mallas discretas del plano
 $k_y=0$. No demuestran brechas en el plano continuo ni clasifican la zona de Brillouin 3D. Los
 materiales se modelan sin dispersión ni pérdidas, y el fondo $n=1$ es un supuesto. A 64 y
