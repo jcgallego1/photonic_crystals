@@ -38,7 +38,7 @@ Yang~\cite{yang2026} asocia la respuesta de su Fig.~2 a la ventana de \SIrange{1
 ($a/\lambda\approx0.607$--$0.634$). En esa ventana, MPB encuentra un modo con $E_y$ par, que
 es la paridad que debería faltar. En $\mathbf k=(0.375,0,0.25)$ el modo vale
 $0.621304$~\fac\ a \SI{64}{px/a}. Se desplaza solo \num{2.3e-4}~\fac\ entre 32 y
-\SI{64}{px/a}, y la auditoría de campo confirma su paridad (solapamiento $0.99999998$).
+\SI{64}{px/a}, y la auditoría de campo confirma su paridad (solapamiento $1-\num{2e-8}$).
 Al superponerlo a la envolvente digitalizada de la Fig.~2a, cae claramente dentro del
 intervalo que el artículo marca sin modos (\cref{fig:yang2}).
 
@@ -168,12 +168,15 @@ resoluciones independientes se repartieron en 8 procesos y tardaron \SI{3.1}{h} 
 (\SI{24.9}{h} de CPU).
 
 La \cref{tab:refinadas} recoge el resultado. Las siete brechas sobreviven a
-\SI{96}{px/a}. Al aumentar la resolución, todos los bordes bajan entre \num{1.0e-3} y
-\num{2.5e-3}~\fac, un desplazamiento casi rígido que cambia poco el ancho. Entre 64 y
-\SI{96}{px/a} los bordes se mueven menos de \num{5e-4}~\fac\ y los anchos menos de
+\SI{96}{px/a}. Al pasar de 32 a \SI{96}{px/a}, todos los bordes bajan entre \num{0.7e-3} y
+\num{2.7e-3}~\fac. En la mayoría de las brechas ambos bordes bajan casi lo mismo, de modo que
+el ancho cambia poco. Entre 64 y
+\SI{96}{px/a} los bordes se mueven menos de \num{5e-4}~\fac\ y los anchos a lo sumo
 \num{1.6e-4}~\fac, de modo que la resolución está razonablemente convergida. Las brechas más
-estrechas, en cambio, son sensibles a la discretización. La brecha $E_y$ par 4--5 de G1 se
-estrecha de \num{0.00178} a \num{0.00115}~\fac, y la de G2 se ensancha de \num{0.00118} a
+estrechas, en cambio, son sensibles a la discretización, porque sus dos bordes no bajan lo
+mismo. La brecha $E_y$ par 4--5 de G1 se estrecha de \num{0.00178}~\fac\ a \SI{32}{px/a}
+(\cref{tab:variantes}) a \num{0.00131} y \num{0.00115}~\fac\ a 64 y \SI{96}{px/a}
+(\cref{tab:refinadas}). La de G2 se ensancha de \num{0.00118} a \num{0.00160} y
 \num{0.00170}~\fac. Así se invierte el orden entre ambas que daba la
 \cref{tab:variantes}. Lo robusto es que el triángulo tiene una brecha 4--5 entre 7 y 10
 veces más ancha que las otras dos formas. Que el trapecio o la elipse quede por delante no es
