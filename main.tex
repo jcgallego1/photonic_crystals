@@ -24,6 +24,18 @@
 
 \numberwithin{equation}{section}
 
+% Figures stay next to where they are cited: none may float past its section or subsection,
+% and a float that does not fit on the current page gets a page of its own.
+\usepackage[section]{placeins}
+\let\subsectionSinBarrera\subsection
+\renewcommand{\subsection}{\FloatBarrier\subsectionSinBarrera}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
 \graphicspath{{figuras/}}
 \newcommand{\fac}{\ensuremath{fa/c}}
 \newcommand{\My}{\ensuremath{M_y}}
@@ -31,8 +43,8 @@
 
 \title{Brechas de simetría en cristales fotónicos 3D de prismas en capas:\\
 teoría, cálculo de bandas con MPB y optimización del muestreo en $\mathbf{k}$}
-\author{Proyecto de Electrodinámica II}
-\date{Diciembre de 2026}
+\author{Juan Pablo Sanchez Arroyave \and Juan Camilo Gallego Bedoya}
+\date{Proyecto de Electrodinámica II\\Diciembre de 2026}
 
 \begin{document}
 \maketitle
